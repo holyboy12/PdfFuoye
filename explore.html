@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(to right, #008751, #00663c);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      color: #008751;
+      margin-bottom: 15px;
+      border-left: 5px solid #008751;
+      padding-left: 10px;
+    }
+
+    /* Search bar */
+    .search-box {
+      margin: 20px 0 40px;
+      text-align: center;
+    }
+    .search-box input {
+      width: 80%;
+      max-width: 500px;
+      padding: 12px 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #00663c;
+    }
+
+    .card p {
+      font-size: 14px;
+      margin-bottom: 15px;
+      color: #444;
+    }
+
+    .card a {
+      display: inline-block;
+      text-decoration: none;
+      background: #008751;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: background 0.3s ease;
+    }
+
+    .card a:hover {
+      background: #00663c;
+    }
+
+    footer {
+      background: #00663c;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      header {font-size: 20px;}
+      .search-box input {width: 95%;}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    🌍 Explore - Student Portal
+  </header>
+
+  <div class="container">
+    <!-- Search box -->
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="🔍 Search explore (e.g., Library, Scholarship, Events)">
+    </div>
+
+    <!-- Academic Section -->
+    <h2>📚 Academic & Learning</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>E-Library</h3>
+        <p>Access ebooks, journals, past questions and lecture notes.</p>
+        <a href="#">Open</a>
+      </div>
+      <div class="card">
+        <h3>Tutorial Videos</h3>
+        <p>Watch recorded lectures and video tutorials anytime.</p>
+        <a href="#">View</a>
+      </div>
+      <div class="card">
+        <h3>Research Materials</h3>
+        <p>Find project topics, research papers and references.</p>
+        <a href="#">Browse</a>
+      </div>
+    </div>
+
+    <!-- Career Section -->
+    <h2>💼 Career & Opportunities</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Internships</h3>
+        <p>Find internship and job opportunities to boost your career.</p>
+        <a href="#">Apply</a>
+      </div>
+      <div class="card">
+        <h3>Scholarships</h3>
+        <p>Explore scholarships and exchange programs available to students.</p>
+        <a href="#">Explore</a>
+      </div>
+      <div class="card">
+        <h3>Career Development</h3>
+        <p>Get CV templates, interview tips and professional guidance.</p>
+        <a href="#">Start</a>
+      </div>
+    </div>
+
+    <!-- Campus Life -->
+    <h2>🏫 Campus Life</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Clubs & Societies</h3>
+        <p>Join student organizations, societies and campus clubs.</p>
+        <a href="#">Join</a>
+      </div>
+      <div class="card">
+        <h3>Events</h3>
+        <p>Stay updated with campus activities, seminars and concerts.</p>
+        <a href="#">Check</a>
+      </div>
+      <div class="card">
+        <h3>Competitions</h3>
+        <p>Participate in hackathons, debates, sports and contests.</p>
+        <a href="#">Compete</a>
+      </div>
+    </div>
+
+    <!-- Tools & Services -->
+    <h2>🛠 Tools & Services</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Payments</h3>
+        <p>View school fee guides, receipts and payment history.</p>
+        <a href="#">Manage</a>
+      </div>
+      <div class="card">
+        <h3>Accommodation</h3>
+        <p>Apply for hostels and view housing options available.</p>
+        <a href="#">Apply</a>
+      </div>
+      <div class="card">
+        <h3>Support Desk</h3>
+        <p>Report issues, make complaints and request support easily.</p>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+
+    <!-- Community -->
+    <h2>🤝 Community</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Discussion Forums</h3>
+        <p>Interact with peers and lecturers in open forums.</p>
+        <a href="#">Enter</a>
+      </div>
+      <div class="card">
+        <h3>Marketplace</h3>
+        <p>Buy and sell books, gadgets and other student essentials.</p>
+        <a href="#">Visit</a>
+      </div>
+      <div class="card">
+        <h3>Campus News</h3>
+        <p>Read latest updates, student union info and announcements.</p>
+        <a href="#">Read</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Student - Explore
+  </footer>
+
+  <script>
+    // Search/filter functionality
+    const searchInput = document.getElementById("searchInput");
+    const cards = document.querySelectorAll(".card");
+
+    searchInput.addEventListener("keyup", function() {
+      const filter = searchInput.value.toLowerCase();
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        if (text.includes(filter)) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

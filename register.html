@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, green, white);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .register-box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #064e1b;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+      color: #064e1b;
+    }
+
+    input, select {
+      width: 95%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 20px;
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #064e1b;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="register-box">
+    <h2>Student Registration</h2>
+    <!-- ✅ Connected to register.php -->
+    <form id="registerForm" action="register.php" method="POST">
+      <label>Full Name</label>
+      <input type="text" id="fullname" name="fullname" required>
+
+      <label>Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label>Matric Number</label>
+      <input type="text" id="matric" name="matric" required>
+
+      <label>Faculty</label>
+      <select id="faculty" name="faculty" required>
+        <option value="">-- Select Faculty --</option>
+        <option value="Science">Science</option>
+        <option value="Arts">Arts</option>
+        <option value="Management">Management Science</option>
+        <option value="Engineering">Engineering</option>
+      </select>
+
+      <label>Department</label>
+      <select id="department" name="department" required disabled>
+        <option value="">-- Select Department --</option>
+      </select>
+
+      <label>Level</label>
+      <select id="level" name="level" required>
+        <option value="">-- Select Level --</option>
+        <option value="100">100L</option>
+        <option value="200">200L</option>
+        <option value="300">300L</option>
+        <option value="400">400L</option>
+      </select>
+
+      <label>WhatsApp Number</label>
+      <input type="tel" id="whatsapp" name="whatsapp" placeholder="+234..." required>
+
+      <label>Password</label>
+      <input type="password" id="password" name="password" required>
+
+      <label>Confirm Password</label>
+      <input type="password" id="confirmPassword" name="confirm" required>
+      <p class="error" id="errorMsg">Passwords do not match!</p>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <script>
+    // Faculty → Departments
+    const departments = {
+      "Science": ["Biology", "Chemistry", "Physics", "Mathematics", "Computer Science"],
+      "Arts": ["English", "History", "Philosophy", "Theatre Arts"],
+      "Management": ["Accounting", "Business Administration", "Economics", "Banking & Finance"],
+      "Engineering": ["Civil Engineering", "Mechanical Engineering", "Electrical Engineering", "Computer Engineering"]
+    };
+
+    const facultySelect = document.getElementById("faculty");
+    const deptSelect = document.getElementById("department");
+
+    facultySelect.addEventListener("change", function() {
+      const selectedFaculty = this.value;
+      deptSelect.innerHTML = '<option value="">-- Select Department --</option>';
+
+      if (selectedFaculty && departments[selectedFaculty]) {
+        departments[selectedFaculty].forEach(dept => {
+          const option = document.createElement("option");
+          option.value = dept;
+          option.textContent = dept;
+          deptSelect.appendChild(option);
+        });
+        deptSelect.disabled = false;
+      } else {
+        deptSelect.disabled = true;
+      }
+    });
+
+    // Password validation before submission
+    const form = document.getElementById("registerForm");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const errorMsg = document.getElementById("errorMsg");
+
+    form.addEventListener("submit", function(e) {
+      if (password.value !== confirmPassword.value) {
+        e.preventDefault(); // stop form submit
+        errorMsg.style.display = "block";
+      } else {
+        errorMsg.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>

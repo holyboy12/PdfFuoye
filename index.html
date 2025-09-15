@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUOYE PDF PORTAL</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, green, white);
+        }
+        /* First section */
+.first {
+  background: green;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 20px;
+  flex-wrap: wrap; /* Makes it responsive */
+}
+
+.first img {
+  height: 80px;
+  width: auto;
+}
+
+.first h1 {
+  font-size: 1.8rem;
+  margin: 0 15px;
+  flex: 1;
+  text-align: center;
+}
+
+.first a button {
+  background: white;
+  color: green;
+  border: none;
+  padding: 10px 20px;
+  margin: 5px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.first a button:hover {
+  background: #e6e6e6;
+}
+
+/* Second section */
+.new {
+  background: url("studentsgathered.webp") no-repeat center center/cover;
+  color: white;
+  text-align: center;
+  padding: 100px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.new h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.new a button {
+  background: rgba(0, 128, 0, 0.85);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.new a button:hover {
+  background: rgba(0, 128, 0, 1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .first {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .first h1 {
+    margin: 10px 0;
+  }
+}
+
+        /* Base styles */
+.slideup {
+  max-width: 1200px;
+  margin: 100px auto; /* spacing from top */
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  opacity: 0;
+  transform: translateY(100px);
+  transition: all 0.7s ease-in-out;
+}
+
+/* Active class for slide-up effect */
+.slideup.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card styling */
+.slideup .section,
+.slideup .section2,
+.slideup .section3 {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.slideup h1 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: #007bff;
+}
+
+.slideup p {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.slideup button {
+  padding: 10px 20px;
+  border: none;
+  background: #007bff;
+  color: #fff;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.slideup button:hover {
+  background: #0056b3;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+  .slideup {
+    margin: 50px 10px;
+    grid-template-columns: 1fr;
+  }
+
+  .slideup h1 {
+    font-size: 1.25rem;
+  }
+
+  .slideup p {
+    font-size: 0.95rem;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <div class="first">
+        <img src="fuoye logo.jpeg" alt="logo">
+        <h1>FEDERAL UNIVERSITY OYE EKITI</h1>
+        <a href="student_login.html"> <button>Student</button></a>
+        <a href="admin_login.html"> <button>Admin</button></a>
+    </div>
+    <div class="new">
+        <h1>Are you a new Student?</h1>
+        <a href="register.html"><button>Register Here</button></a>
+    </div>
+    <section class="slideup">
+        <div class="section">
+            <h1>Learn School Anthem</h1>
+            <p>Learn the school anthem and sing along with your fellow students.</p>
+            <a href="anthem.html"><button>Learn More</button></a>
+        </div>
+        <div class="section2">
+            <h1>Explore</h1>
+            <p>Explore the campus and discover all that it has to offer.</p>
+            <a href="explore.html"><button>Explore Now</button></a>
+        </div>
+        <div class="section3">
+            <h1>About Developer</h1>
+            <p>Learn more about the developer of this portal and their vision for the future.</p>
+            <a href="about.html"><button>About Me</button></a>
+        </div>
+    </section>
+
+    <script>
+
+        const slideSection = document.querySelector('.slideup');
+
+        window.addEventListener('scroll', () => {
+        const sectionTop = slideSection.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+
+        if (sectionTop < windowHeight - 100) {
+            slideSection.classList.add('show');
+        } else {
+            slideSection.classList.remove('show');
+        }
+        });
+    </script>
+
+    
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!Doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FUOYE Anthem — Audio Player + Lyrics</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#60a5fa;--muted:#94a3b8;--glass:rgba(255,255,255,0.03)}
+    body{font-family:system-ui, -apple-system,Segoe UI, Roboto, "Helvetica Neue", Arial; background:linear-gradient(180deg,#071024 0%, #071021 60%); color:#e6eef8; margin:0; padding:32px;}
+    .wrap{max-width:900px;margin:0 auto;background:var(--card);border-radius:12px;padding:20px;box-shadow:0 10px 30px rgba(2,6,23,0.7)}
+    h1{margin:0 0 8px;font-size:22px}
+    p.lead{color:var(--muted);margin-top:0}
+    .player{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    .controls{display:flex;gap:8px;align-items:center}
+    button{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:8px;color:inherit;cursor:pointer}
+    input[type=file]{display:inline-block}
+    .meta{font-size:13px;color:var(--muted)}
+    .lyrics{margin-top:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:10px;max-height:520px;overflow:auto}
+    .stanza{padding:10px 8px;border-radius:8px;margin-bottom:8px;cursor:pointer}
+    .stanza:hover{background:rgba(255,255,255,0.02)}
+    .stanza.current{background:linear-gradient(90deg, rgba(96,165,250,0.12), rgba(96,165,250,0.06));box-shadow:0 6px 20px rgba(96,165,250,0.06)}
+    .stanza h3{margin:0 0 6px;font-size:14px}
+    .stanza p{margin:0;white-space:pre-wrap;line-height:1.5;color:#e9f2ff}
+    .hint{font-size:13px;color:var(--muted);margin-top:10px}
+    footer{margin-top:16px;color:var(--muted);font-size:13px}
+    @media (max-width:520px){.player{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <main class="wrap" role="main">
+    <h1>FUOYE Anthem — Audio Player & Lyrics</h1>
+    <p class="lead">Load an audio file (MP3/AAC/OGG) or paste a direct audio URL, then use the player below. Click any stanza to mark it as the current highlighted stanza.</p>
+
+    <div class="player" aria-label="Audio player">
+      <div class="controls">
+        <label for="fileInput" style="display:inline-block">
+          <input id="fileInput" type="file" accept="audio/*" aria-label="Choose audio file">
+        </label>
+
+        <input id="urlInput" type="url" placeholder="Or paste audio URL here" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;min-width:280px">
+        <button id="loadUrl">Load URL</button>
+        <button id="playBtn">Play</button>
+        <button id="pauseBtn">Pause</button>
+        <button id="stopBtn">Stop</button>
+        <button id="loopToggle">Loop: Off</button>
+      </div>
+
+      <div style="margin-left:auto;text-align:right">
+        <div class="meta">File: <span id="fileName">(no file)</span></div>
+        <div class="meta">Duration: <span id="duration">--:--</span></div>
+      </div>
+    </div>
+
+    <audio id="audio" preload="metadata"></audio>
+
+    <div class="lyrics" id="lyrics">
+      <div class="stanza" tabindex="0">
+        <h3>Verse 1</h3>
+        <p>Arise and shine, lift high your flag
+Federal University Oye-Ekiti
+Show the way of excellence
+Show the way of innovation
+Clad yourself with character
+Fear of God, patriotism
+Display your genius
+Hide not your talents (till victory’s won)
+Until Nigeria is liberated
+Until the black race is redeemed
+Arise, Arise and shine</p>
+      </div>
+
+      <div class="stanza" tabindex="0">
+        <h3>Verse 2</h3>
+        <p>Arise and shine, lift high your flag
+Federal University Oye-Ekiti
+May your glory never dim
+Tear through the cloud and darkness
+Vanquish shame and corruption
+Aim for the utmost
+Win every laurel
+Labour on and on till victory’s won
+Till Africa’s Giant takes its place
+Lives its name and reigns indeed
+Arise, Arise and Shine</p>
+      </div>
+
+      <div class="stanza" tabindex="0">
+        <h3>Verse 3</h3>
+        <p>Arise and shine, lift high your flag
+Federal University Oye-Ekiti
+Shun despairing voices
+Claiming Nigeria’s doomed
+Sail on, leap frog, and scale the heights
+History‘ll praise your golden strides
+Arise Great FUOYE
+God’s grace be your strength (till victory’s won)
+Victory shouts beckon at the horizon
+Thanks to God, Nigeria reigns
+Arise, Arise and Shine.</p>
+      </div>
+    </div>
+
+    <p class="hint">Tip: click any stanza to highlight it. To use your own anthem file, choose it from your device or paste its URL and click "Load URL".</p>
+
+    <footer>Created for you — open this file in a browser. Works offline when you load a local audio file.</footer>
+  </main>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const audio = document.getElementById('audio');
+    const fileName = document.getElementById('fileName');
+    const durationEl = document.getElementById('duration');
+    const playBtn = document.getElementById('playBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const loopToggle = document.getElementById('loopToggle');
+    const urlInput = document.getElementById('urlInput');
+    const loadUrl = document.getElementById('loadUrl');
+
+    fileInput.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      audio.src = url;
+      fileName.textContent = file.name;
+      audio.load();
+    });
+
+    loadUrl.addEventListener('click', () => {
+      const url = urlInput.value.trim();
+      if (!url) return alert('Paste a direct audio URL first.');
+      audio.src = url;
+      fileName.textContent = url;
+      audio.crossOrigin = 'anonymous';
+      audio.load();
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      durationEl.textContent = formatTime(audio.duration);
+    });
+
+    playBtn.addEventListener('click', () => audio.play());
+    pauseBtn.addEventListener('click', () => audio.pause());
+    stopBtn.addEventListener('click', () => { audio.pause(); audio.currentTime = 0; });
+
+    loopToggle.addEventListener('click', () => {
+      audio.loop = !audio.loop;
+      loopToggle.textContent = `Loop: ${audio.loop ? 'On' : 'Off'}`;
+    });
+
+    function formatTime(sec){
+      if (!isFinite(sec)) return '--:--';
+      const m = Math.floor(sec/60).toString().padStart(2,'0');
+      const s = Math.floor(sec%60).toString().padStart(2,'0');
+      return `${m}:${s}`;
+    }
+
+    // Stanza highlighting logic (click to set current)
+    const stanzas = document.querySelectorAll('.stanza');
+    stanzas.forEach(s => {
+      s.addEventListener('click', () => {
+        stanzas.forEach(x => x.classList.remove('current'));
+        s.classList.add('current');
+        // scroll into view smoothly inside lyrics container
+        s.scrollIntoView({behavior:'smooth', block:'center'});
+      });
+      // keyboard accessibility
+      s.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault(); s.click();
+        }
+      });
+    });
+
+    // If you want automatic stanza switching by time, you can enable this simple example below
+    // (it will split the whole audio duration evenly across the number of stanzas). Commented out by default.
+
+    /*
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration || stanzas.length === 0) return;
+      const segment = audio.duration / stanzas.length;
+      const idx = Math.min(stanzas.length-1, Math.floor(audio.currentTime / segment));
+      stanzas.forEach((s,i) => s.classList.toggle('current', i === idx));
+    });
+    */
+
+  </script>
+</body>
+</html>

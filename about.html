@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About Me - Okikiola Daniel</title>
+  <style>
+    /* Basic reset */
+    * {box-sizing: border-box}
+    body {margin:0; font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(to right, #008751 0%, #ffffff 50%, #008751 100%);
+      display:flex; justify-content:center; padding:40px 20px; color:#222;
+    }
+
+    /* Layout */
+    .wrap {width:100%; max-width:1000px;}
+    .grid {display:grid; grid-template-columns: 1fr 380px; gap:28px; align-items:start;}
+    @media (max-width:900px){ .grid {grid-template-columns: 1fr; } }
+
+    /* Card style */
+    .card {background:#fff; border-radius:16px; padding:30px; box-shadow:0 14px 40px rgba(0,0,0,0.12);}
+
+    /* Profile card */
+    .profile {text-align:center;}
+    .avatar {width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #008751;margin:0 auto 16px;display:block}
+    h1 {margin:6px 0 4px; color:#008751; font-size:28px;}
+    h2 {margin:0 0 14px; color:#444; font-weight:500; font-size:16px;}
+    .intro {color:#333; line-height:1.6; margin-bottom:18px;}
+
+    .btn {
+      display:inline-flex; gap:10px; align-items:center;
+      background:#008751; color:#fff; border:none; padding:10px 14px; border-radius:10px;
+      text-decoration:none; cursor:pointer; font-weight:600; box-shadow:0 8px 20px rgba(0,135,81,0.16);
+    }
+    .btn:hover {transform:translateY(-3px); box-shadow:0 12px 30px rgba(0,135,81,0.22);}
+
+    .contact-meta {display:flex; gap:12px; justify-content:center; margin-top:14px; flex-wrap:wrap}
+    .meta-pill {background:#f4f9f6; padding:8px 12px; border-radius:999px; font-weight:600; color:#00663c; border-left:4px solid #008751}
+
+    /* Skills & Projects */
+    .section-title {display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;}
+    .section-title h3{margin:0; color:#00663c}
+    .skills-list {list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px}
+    .skills-list li {background:#f4f9f6; padding:10px 12px; border-left:4px solid #008751; border-radius:8px; color:#234}
+
+    .projects {display:grid; grid-template-columns:1fr; gap:12px}
+    .project {background:#fbfbfb; padding:14px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.05)}
+    .project h4 {margin:0 0 6px; color:#00663c}
+    .project p {margin:0; color:#444; line-height:1.5}
+
+    /* Contact card */
+    .contact-card .contact-grid {display:flex; gap:18px; align-items:flex-start}
+    @media (max-width:520px){ .contact-card .contact-grid {flex-direction:column} }
+
+    form {display:flex; flex-direction:column; gap:12px; margin-top:6px}
+    label {font-size:13px; color:#444; font-weight:600}
+    input[type="text"], input[type="email"], textarea {
+      width:100%; padding:12px 14px; border-radius:10px; border:1px solid #e2e8f0; font-size:14px; color:#222;
+      background:#fff;
+    }
+    textarea {min-height:120px; resize:vertical}
+
+    .form-actions {display:flex; gap:12px; align-items:center; margin-top:6px; flex-wrap:wrap}
+    .small-btn {background:#fff; border:1px solid #e2e8f0; color:#00663c; padding:9px 12px; border-radius:8px; font-weight:600; cursor:pointer}
+    .small-btn:hover {background:#f7fff7}
+
+    .note {font-size:13px; color:#555; margin-top:8px}
+
+    footer {text-align:center; margin-top:20px; color:#fff; opacity:0.95}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="grid">
+      <!-- Left column: About, Skills, Projects -->
+      <div>
+        <!-- Profile Card -->
+        <div class="card profile">
+          <img class="avatar" src="Animashaun Okikiola.jpg" alt="Okikiola Daniel">
+          <h1>Okikiola Daniel</h1>
+          <h2>Software Developer | AI & Data Enthusiast</h2>
+          <p class="intro">
+            I build web apps and machine learning solutions that solve real problems. My focus areas include PWA/mobile, ML models, and full-stack web development.
+          </p>
+
+          <div class="contact-meta" aria-hidden="false">
+            <div class="meta-pill">📞 <a href="tel:+2349074796949" style="color:inherit;text-decoration:none">+234 907 479 6949</a></div>
+            <div class="meta-pill">💬 <a href="https://wa.me/2349074796949" target="_blank" style="color:inherit;text-decoration:none">WhatsApp</a></div>
+            <div class="meta-pill">🌐 <a href="https://github.com/yourusername" target="_blank" style="color:inherit;text-decoration:none">GitHub</a></div>
+          </div>
+
+          <div style="margin-top:18px">
+            <a class="btn" href="mailto:youremail@example.com?subject=Hello%20Daniel">📧 Send Email</a>
+            <a class="btn" href="https://wa.me/2349074796949" target="_blank" style="margin-left:12px">💬 Chat on WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="card" style="margin-top:24px">
+          <div class="section-title">
+            <h3>⚡ Skills</h3>
+            <small style="color:#666">Proficiency & Tools</small>
+          </div>
+          <ul class="skills-list">
+            <li>HTML / CSS / JavaScript</li>
+            <li>Python • ML (TensorFlow, Scikit-learn)</li>
+            <li>React / PWA / Mobile web</li>
+            <li>MySQL, MongoDB</li>
+            <li>Data Viz (Pandas, Matplotlib)</li>
+            <li>Version control (Git)</li>
+          </ul>
+        </div>
+
+        <!-- Projects Section -->
+        <div class="card" style="margin-top:24px">
+          <div class="section-title">
+            <h3>💡 Projects</h3>
+            <small style="color:#666">Selected work</small>
+          </div>
+
+          <div class="projects">
+            <div class="project">
+              <h4>Student Project Portal</h4>
+              <p>Portal where students browse projects, make payments and download resources after verification.</p>
+            </div>
+
+            <div class="project">
+              <h4>E-Library Management System</h4>
+              <p>Digital library for storing and delivering academic content (PDFs, search, categories, admin controls).</p>
+            </div>
+
+            <div class="project">
+              <h4>AI Face Recognition PWA</h4>
+              <p>PWA integrated with FaceNet for fast face verification and attendance capture.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column: Contact card -->
+      <aside>
+        <div class="card contact-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
+            <h3 style="margin:0">📬 Contact Me</h3>
+            <small style="color:#777">Reach out anytime</small>
+          </div>
+
+          <!-- Contact buttons -->
+          <div style="display:flex; gap:10px; margin-bottom:12px; flex-wrap:wrap">
+            <a class="small-btn" href="tel:+2349074796949">Call: +234 907 479 6949</a>
+            <a class="small-btn" href="https://wa.me/2349074796949" target="_blank">WhatsApp</a>
+            <a class="small-btn" href="mailto:youremail@example.com">Email</a>
+          </div>
+
+          <!-- Contact form (client-side mailto) -->
+          <form id="contactForm">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" placeholder="Jane Doe" required>
+
+            <label for="email">Your email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+            <label for="phone">Phone (optional)</label>
+            <!-- prefilled with user's number so visitors can contact -->
+            <input id="phone" name="phone" type="text" value="+2349074796949">
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
+
+            <div class="form-actions">
+              <button type="submit" class="btn" style="padding:10px 14px">Send Message</button>
+              <button type="button" id="clearBtn" class="small-btn">Clear</button>
+            </div>
+
+            <div class="note">This form opens your email client to send the message. No data is stored here.</div>
+          </form>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Okikiola Daniel — Built with care • Contact: +234 907 479 6949
+    </footer>
+  </div>
+
+  <script>
+    // put current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // contact form handler: open mailto with form content (client-side only)
+    const form = document.getElementById('contactForm');
+    const recipient = 'youremail@example.com'; // change to where you want form mails to go
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = encodeURIComponent(form.name.value.trim());
+      const email = encodeURIComponent(form.email.value.trim());
+      const phone = encodeURIComponent(form.phone.value.trim());
+      const message = encodeURIComponent(form.message.value.trim());
+
+      const subject = encodeURIComponent('Contact from portfolio website');
+      const body = encodeURIComponent(
+        `Name: ${form.name.value}\nEmail: ${form.email.value}\nPhone: ${form.phone.value}\n\nMessage:\n${form.message.value}`
+      );
+
+      // open the user's default mail client
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+
+      // optional: provide quick feedback (could be replaced with a better UI)
+      setTimeout(()=> alert('Your mail client should open. If it does not, copy the message and email manually.'), 500);
+    });
+
+    // clear form
+    document.getElementById('clearBtn').addEventListener('click', () => form.reset());
+  </script>
+</body>
+</html>
